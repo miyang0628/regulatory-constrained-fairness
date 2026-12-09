@@ -1,0 +1,7 @@
+dataset,technique,mean_diff,CI_low,CI_high,significant
+German Credit,reweighing,0.001,-0.015,0.0172,False
+German Credit,reject_option,0.0046,-0.0039,0.0121,False
+Taiwan CC Default,reweighing,0.0015,-0.0016,0.0045,False
+Taiwan CC Default,reject_option,0.0001,-0.0018,0.0018,False
+Credit Card Approval,reweighing,0.0054,-0.0003,0.0115,False
+Credit Card Approval,reject_option,-0.0005,-0.003,0.0015,False

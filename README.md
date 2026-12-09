@@ -65,7 +65,8 @@ pip install -r requirements.txt
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace \
     01_data_loading.ipynb 02_preprocessing.ipynb 03_baseline_models.ipynb \
-    04_rcfs.ipynb 05_sensitivity.ipynb 07_adversarial.ipynb 06_visualization.ipynb
+    04_rcfs.ipynb 05_sensitivity.ipynb 07_adversarial.ipynb 08_robustness.ipynb \
+    06_visualization.ipynb
 ```
 
 Run the notebooks in the numeric order above (06 last, as it reads the result
@@ -98,8 +99,37 @@ tables). Each notebook is a single code cell and writes its outputs to
    artifact diagnosis applied to every dataset, and a **controlled signal-degradation**
    experiment that isolates the effect of predictive signal on technique ordering
    on a single dataset at a fixed sample size.
+8. **08_robustness** — two additional robustness studies added in the R2 revision.
+   **Study F** recomputes the baseline fairness component under three raw-gap
+   alternatives (`min(DI, 1/DI)`, `1 − |SPD|`, worst/best group favourable rate) and
+   shows the near-fair reading and all rankings are invariant to the fairness
+   definition. **Study G** fixes the harmonic weights, per dataset, so fairness and
+   attribution-concentration carry equal local sensitivity at the baseline, applies
+   them uniformly to all techniques, and re-runs the paired bootstrap; H1 stays
+   unsupported. (The weights must be fixed a-priori: per-model calibration is
+   gameable and is avoided.)
 
-## Changes in this revision (reviewer response)
+## Changes in the R2 revision (second reviewer response)
+
+- **Paired significance (Table 4) corrected and reconciled with Table 3.** The
+  paired bootstrap in `05_sensitivity` previously (i) reported the bootstrap *mean*
+  of the paired RCFS difference, which differs from the point difference in Table 3
+  because AUC→c_perf and the fairness map are nonlinear (a Jensen gap), and
+  (ii) re-tuned the reject-option thresholds on each resample, biasing those cells
+  upward. Both are fixed: the reported difference is now the point difference
+  (identical to Table 3), the interval is a percentile bootstrap that reuses the
+  frozen validation-tuned thresholds, and `fig4_paired_diff_ci` is regenerated. No
+  technique is significant on any dataset; the former lone "significant" cell
+  (reject-option on Credit Card Approval) is, honestly computed, slightly below
+  baseline.
+- **New robustness notebook `08_robustness`** (Study F fairness-definition
+  robustness; Study G sensitivity-calibrated weighting), writing
+  `results/tables/08_fairness_variants.csv`.
+- Terminology: the explainability component is described as an
+  **attribution-concentration (model-parsimony)** proxy, with the global/non-local
+  caveat stated; the contestability axis is **defined but not evaluated**.
+
+## Changes in the first revision (reviewer response)
 
 - **Three-way split**; reject-option and all thresholds tuned on validation, not test.
 - **Baseline model named and reconciled**: RCFS baseline AUC equals the XGBoost row
